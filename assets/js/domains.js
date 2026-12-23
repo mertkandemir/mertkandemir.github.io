@@ -21,12 +21,20 @@ for(const language of LANGUAGES){
 const selectedLanguages=()=>LANGUAGES.filter(lang=>form.querySelector(`#language-${lang.language}`).checked);
 const limits=()=>Object.fromEntries(LABELS.map(key=>[key,Number(form.elements.namedItem(`${key}Limit`).value)]));
 const copyFormat=()=>document.querySelector('input[name="copy-format"]:checked').value;
+function updateLanguageSummary(){
+  const selected=selectedLanguages();
+  document.querySelector('#language-summary').textContent=selected.length<=3?selected.map(lang=>lang.name).join(', ')||'Dil seç':`${selected.length} dil seçili`;
+}
+languageBox.addEventListener('change',updateLanguageSummary);
+updateLanguageSummary();
 document.querySelector('#select-languages').addEventListener('click',()=>{
   const all=selectedLanguages().length===LANGUAGES.length;
   languageBox.querySelectorAll('input').forEach(input=>{input.checked=!all;});
   document.querySelector('#select-languages').textContent=all?'Tümünü seç':'Seçimi temizle';
+  updateLanguageSummary();
 });
 function updatePreview(){
+  document.querySelector('#results').dataset.format=copyFormat();
   document.querySelector('#tsv').value=toTsv(rows,document.querySelector('#include-headers').checked,copyFormat());
 }
 function renderRows(note){

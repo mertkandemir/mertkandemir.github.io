@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="/assets/css/site.css?v=9">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <link rel="stylesheet" href="/assets/css/home.css?v=7">
-<link rel="stylesheet" href="/assets/css/domains.css?v=2">
-<script type="module" src="/assets/js/domains.js?v=3"></script>
+<link rel="stylesheet" href="/assets/css/domains.css?v=3">
+<script type="module" src="/assets/js/domains.js?v=4"></script>
 </head>
 <body class="home-page domains-page">
 
@@ -37,7 +37,6 @@
 <main id="main" class="domains-wrap">
   <header class="domains-intro"><p class="home-label">ERP TERMINOLOGY WORKSPACE</p>
     <h1>Canias <em>Domains</em></h1>
-    <p>Doğru terim. Her dilde aynı anlam.</p>
     <p class="domains-lead">ERP bağlamını belirt, etiketleri gözden geçir ve Canias'a hazır satırları kopyala.</p>
   </header>
   <div class="domains-layout">
@@ -52,9 +51,9 @@
           <div><label for="module">ERP modülü</label><select id="module" name="module"><option value="GENERAL">Genel</option><option value="PRD">PRD · Üretim</option><option value="INV">INV · Stok</option><option value="MRP">MRP · Planlama</option><option value="PUR">PUR · Satın alma</option><option value="SAL">SAL · Satış</option><option value="CRM">CRM · Müşteri ilişkileri</option><option value="FIN">FIN · Finans</option><option value="HCM">HCM · İnsan kaynakları</option><option value="QLT">QLT · Kalite</option><option value="MNT">MNT · Bakım</option></select></div>
         </div>
         <label for="context">Kullanım açıklaması</label>
-        <textarea id="context" name="context" rows="3" maxlength="600" placeholder="Örn. Kampanya sonucunda kazanılan satış fırsatlarının sayısı."></textarea>
+        <textarea id="context" name="context" rows="2" maxlength="600" placeholder="Örn. Kampanya sonucunda kazanılan satış fırsatlarının sayısı."></textarea>
         <p class="field-hint">“Issue” gibi çok anlamlı ifadelerde bağlam çeviriyi belirler.</p>
-        <fieldset class="language-options"><legend>Hedef diller</legend><div id="languages"></div><button type="button" class="quiet-button" id="select-languages">Tümünü seç</button></fieldset>
+        <details class="language-picker"><summary>Hedef diller <span id="language-summary">3 dil seçili</span></summary><fieldset class="language-options"><legend class="sr-only">Hedef diller</legend><div id="languages"></div><button type="button" class="quiet-button" id="select-languages">Tümünü seç</button></fieldset></details>
         <details class="label-settings"><summary>Etiket uzunlukları ve kopyalama ayarları</summary>
           <p class="field-hint">Bunlar başlangıç sınırlarıdır. Kullandığın Canias alanlarına göre düzenle.</p>
           <div class="limits-grid">
