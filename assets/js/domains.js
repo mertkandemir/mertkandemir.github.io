@@ -45,13 +45,16 @@ function renderRows(note){
     const name=document.createElement('span'); name.className='language-name'; name.textContent=row.name;
     const code=document.createElement('input'); code.value=row.code; code.dataset.code=''; code.maxLength=5; code.setAttribute('aria-label',`${row.name} dil kodu`); code.autocapitalize='characters'; code.spellcheck=false;
     code.addEventListener('input',()=>{row.code=code.value.trim().toUpperCase();document.querySelector('#reviewed').checked=false;updatePreview();});
-    th.append(name,code); tr.append(th);
+    th.append(name); tr.append(th);
+    const codeTd=document.createElement('td');codeTd.className='domain-code-cell';codeTd.append(code);tr.append(codeTd);
+    const domainTd=document.createElement('td');domainTd.className='domain-translation-cell';
+    const domainText=document.createElement('span');domainText.textContent=row.medium;domainText.dir='auto';domainTd.append(domainText);tr.append(domainTd);
     for(const key of LABELS){
       const td=document.createElement('td');
       const input=document.createElement('textarea'); input.value=row[key]; input.rows=2; input.dir='auto'; input.lang=row.language; input.setAttribute('aria-label',`${row.name} ${key} label`);
       const count=document.createElement('span'); count.className='label-count';
       const setCount=()=>{const size=characterCount(input.value);count.textContent=`${size} / ${limits()[key]}`;count.dataset.over=String(size>limits()[key]);};
-      input.addEventListener('input',()=>{row[key]=input.value;document.querySelector('#reviewed').checked=false;setCount();updatePreview();});
+      input.addEventListener('input',()=>{row[key]=input.value;if(key==='medium')domainText.textContent=input.value;document.querySelector('#reviewed').checked=false;setCount();updatePreview();});
       setCount();td.append(input,count);tr.append(td);
     }
     const td=document.createElement('td');td.className='row-warning';td.textContent=row.note || 'Gözden geçir';tr.append(td);body.append(tr);
