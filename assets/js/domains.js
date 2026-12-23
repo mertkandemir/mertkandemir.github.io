@@ -57,7 +57,7 @@ function renderRows(note){
       input.addEventListener('input',()=>{row[key]=input.value;if(key==='medium')domainText.textContent=input.value;document.querySelector('#reviewed').checked=false;setCount();updatePreview();});
       setCount();td.append(input,count);tr.append(td);
     }
-    const td=document.createElement('td');td.className='row-warning';td.textContent=row.note || 'Gözden geçir';tr.append(td);body.append(tr);
+    const td=document.createElement('td');td.className='row-warning';const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Kontrol notu';const note=document.createElement('p');note.textContent=row.note || 'Gözden geçir';details.append(summary,note);td.append(details);tr.append(td);body.append(tr);
   });
   document.querySelector('#empty-state').hidden=true;document.querySelector('#result-content').hidden=false;
   document.querySelector('#result-count').textContent=`${rows.length} dil`;
