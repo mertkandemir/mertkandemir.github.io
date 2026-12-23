@@ -6,7 +6,7 @@ def domains():
     return head('tr', 'Canias Domains | Mert Kandemir',
                 'ERP bağlamına uygun çok dilli domain etiketleri hazırlayın ve Canias için kopyalayın.',
                 '/canias-domains/', 'og-home-tr.jpg', theme='#0c0f12', body_class='home-page domains-page',
-                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=5">\n<script type="module" src="/assets/js/domains.js?v=5"></script>\n') + '''
+                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=6">\n<script type="module" src="/assets/js/domains.js?v=5"></script>\n') + '''
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="home-header"><div class="home-wrap home-navigation">
   <a class="home-brand" href="/"><span aria-hidden="true">MK</span>Mert Kandemir</a>
@@ -31,7 +31,7 @@ def domains():
         <label for="context">Kullanım açıklaması</label>
         <textarea id="context" name="context" rows="2" maxlength="600" placeholder="Örn. Kampanya sonucunda kazanılan satış fırsatlarının sayısı."></textarea>
         <p class="field-hint">“Issue” gibi çok anlamlı ifadelerde bağlam çeviriyi belirler.</p>
-        <details class="language-picker"><summary>Hedef diller <span id="language-summary">3 dil seçili</span></summary><fieldset class="language-options"><legend class="sr-only">Hedef diller</legend><div id="languages"></div><button type="button" class="quiet-button" id="select-languages">Tümünü seç</button></fieldset></details>
+        <details class="language-picker" open><summary>Hedef diller <span id="language-summary">3 dil seçili</span></summary><fieldset class="language-options"><legend class="sr-only">Hedef diller</legend><div id="languages"></div><button type="button" class="quiet-button" id="select-languages">Tümünü seç</button></fieldset></details>
         <details class="label-settings"><summary>Etiket uzunlukları ve kopyalama ayarları</summary>
           <p class="field-hint">Bunlar başlangıç sınırlarıdır. Kullandığın Canias alanlarına göre düzenle.</p>
           <div class="limits-grid">
