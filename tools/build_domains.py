@@ -6,7 +6,7 @@ def domains():
     return head('tr', 'Canias Domains | Mert Kandemir',
                 'ERP bağlamına uygun çok dilli domain etiketleri hazırlayın ve Canias için kopyalayın.',
                 '/canias-domains/', 'og-home-tr.jpg', theme='#0c0f12', body_class='home-page domains-page',
-                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=6">\n<script type="module" src="/assets/js/domains.js?v=5"></script>\n') + '''
+                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=7">\n<script type="module" src="/assets/js/domains.js?v=6"></script>\n') + '''
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="home-header"><div class="home-wrap home-navigation">
   <a class="home-brand" href="/"><span aria-hidden="true">MK</span>Mert Kandemir</a>
