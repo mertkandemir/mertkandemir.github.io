@@ -6,7 +6,7 @@ def domains():
     return head('tr', 'Canias Domains | Mert Kandemir',
                 'ERP bağlamına uygun çok dilli domain etiketleri hazırlayın ve Canias için kopyalayın.',
                 '/canias-domains/', 'og-home-tr.jpg', theme='#0c0f12', body_class='home-page domains-page',
-                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=4">\n<script type="module" src="/assets/js/domains.js?v=4"></script>\n') + '''
+                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=5">\n<script type="module" src="/assets/js/domains.js?v=5"></script>\n') + '''
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="home-header"><div class="home-wrap home-navigation">
   <a class="home-brand" href="/"><span aria-hidden="true">MK</span>Mert Kandemir</a>
@@ -54,7 +54,7 @@ def domains():
       <div id="result-content" hidden>
         <p class="result-note" id="result-note"></p>
         <div class="domain-table-wrap" tabindex="0" role="region" aria-labelledby="results-title">
-          <table id="label-table"><caption class="sr-only">Düzenlenebilir Canias domain etiketleri</caption><thead><tr><th scope="col">Dil / Kod</th><th scope="col">Short Label</th><th scope="col">Medium Label</th><th scope="col">Long Label</th><th scope="col">Header Label</th><th scope="col">Kontrol</th></tr></thead><tbody id="label-rows"></tbody></table>
+          <table id="label-table"><caption class="sr-only">Düzenlenebilir Canias domain etiketleri</caption><thead><tr><th scope="col">Language</th><th scope="col">Dil Kodu</th><th scope="col">Domain</th><th scope="col">Short Label</th><th scope="col">Medium Label</th><th scope="col">Long Label</th><th scope="col">Header Label</th><th scope="col">Kontrol</th></tr></thead><tbody id="label-rows"></tbody></table>
         </div>
         <fieldset class="copy-format"><legend>Kopyalama biçimi</legend>
           <label class="check-label" for="copy-full"><input type="radio" id="copy-full" name="copy-format" value="full" checked><span>Tüm alanlar · 12 sütun</span></label>
