@@ -85,11 +85,11 @@
 #domain-status:empty { display:none; }
 @media(min-width:65.01rem) and (min-height:44rem) {
   .domains-layout { block-size:calc(100dvh - 15rem); min-block-size:36rem; }
-  .domain-brief { overflow:auto; }
-  .domain-results { display:flex; flex-direction:column; }
+  .domain-brief { overflow:auto; min-block-size:0; }
+  .domain-results { display:flex; flex-direction:column; min-block-size:0; }
   .domain-results .empty-state { flex:1; }
   #result-content { display:flex; flex-direction:column; min-block-size:0; flex:1; }
-  .domain-table-wrap { flex:1; min-block-size:8rem; }
+  .domain-table-wrap { flex:1 1 0; min-block-size:0; }
   #tsv-details { max-block-size:10rem; overflow:auto; flex-shrink:0; }
   .results-heading,.result-note,.copy-format,.copy-toolbar,#result-content > .field-hint { flex-shrink:0; }
 }
