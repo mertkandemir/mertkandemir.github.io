@@ -6,7 +6,7 @@ def domains():
     return head('tr', 'Canias Domains | Mert Kandemir',
                 'ERP bağlamına uygun çok dilli domain etiketleri hazırlayın ve Canias için kopyalayın.',
                 '/canias-domains/', 'og-home-tr.jpg', theme='#0c0f12', body_class='home-page domains-page',
-                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=1">\n<script type="module" src="/assets/js/domains.js?v=2"></script>\n') + '''
+                extra='<link rel="stylesheet" href="/assets/css/home.css?v=7">\n<link rel="stylesheet" href="/assets/css/domains.css?v=2">\n<script type="module" src="/assets/js/domains.js?v=3"></script>\n') + '''
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="home-header"><div class="home-wrap home-navigation">
   <a class="home-brand" href="/"><span aria-hidden="true">MK</span>Mert Kandemir</a>
@@ -57,6 +57,11 @@ def domains():
         <div class="domain-table-wrap" tabindex="0" role="region" aria-labelledby="results-title">
           <table id="label-table"><caption class="sr-only">Düzenlenebilir Canias domain etiketleri</caption><thead><tr><th scope="col">Dil / Kod</th><th scope="col">Short Label</th><th scope="col">Medium Label</th><th scope="col">Long Label</th><th scope="col">Header Label</th><th scope="col">Kontrol</th></tr></thead><tbody id="label-rows"></tbody></table>
         </div>
+        <fieldset class="copy-format"><legend>Kopyalama biçimi</legend>
+          <label class="check-label" for="copy-full"><input type="radio" id="copy-full" name="copy-format" value="full" checked><span>Tüm alanlar · 12 sütun</span></label>
+          <label class="check-label" for="copy-compact"><input type="radio" id="copy-compact" name="copy-format" value="langu-stext"><span>Langu / Stext · 2 sütun</span></label>
+          <p class="field-hint">Langu = dil kodu, Stext = Medium Label. İki alanlı biçimde yalnızca bu değerler kopyalanır.</p>
+        </fieldset>
         <div class="copy-toolbar"><label class="check-label"><input type="checkbox" id="reviewed">Etiketleri ve dil kodlarını gözden geçirdim</label><button type="button" class="primary-button" id="copy">Canias için kopyala</button></div>
         <p class="field-hint">Dil kodları düzenlenebilir. İlk kullanımda boş bir Canias satırında sütun eşleşmesini kontrol et.</p>
         <details id="tsv-details"><summary>Kopyalanacak metni göster</summary><label for="tsv" class="sr-only">Sekmeyle ayrılmış Canias çıktısı</label><textarea id="tsv" readonly rows="7" spellcheck="false"></textarea></details>

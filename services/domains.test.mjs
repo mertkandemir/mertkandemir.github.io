@@ -17,6 +17,15 @@ test('Missing values, duplicate language codes and long labels block copying',()
  assert.ok(validateRows([row,row],limits).some(message=>message.includes('mükerrer')));
  assert.equal(LANGUAGES.length,13);
 });
+test('Langu / Stext exports exactly two fields using Medium Label, including Unicode',()=>{
+ const rows=[{name:'Türkçe',code:'T',short:'',medium:'Stok Çıkışı',long:'',header:''},{name:'Arapça',code:'AR',short:'',medium:'صرف مخزون',long:'',header:''}];
+ assert.equal(toTsv(rows,false,'langu-stext'),'T\tStok Çıkışı\r\nAR\tصرف مخزون');
+ assert.equal(toTsv(rows,true,'langu-stext').split('\r\n')[0],'Langu\tStext');
+ assert.ok(toTsv(rows,false,'langu-stext').split('\r\n').every(row=>row.split('\t').length===2));
+ assert.deepEqual(validateRows(rows,limits,'langu-stext'),[]);
+ assert.ok(validateRows(rows,limits).length>0);
+ assert.ok(validateRows([{...rows[0],medium:''}],limits,'langu-stext').length>0);
+});
 test('Server validates inputs and structured translations independently of the browser',()=>{
  assert.equal(validateRequest(request).module,'INV');
  assert.throws(()=>validateRequest({...request,languages:['xx']}));

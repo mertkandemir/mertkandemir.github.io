@@ -1,4 +1,4 @@
-import {LANGUAGES,LABELS,characterCount,toTsv,validateRows} from './domains-core.mjs';
+import {LANGUAGES,LABELS,characterCount,toTsv,validateRows} from './domains-core.mjs?v=2';
 
 const API = 'https://canias-domains-api.mertkandemir01.workers.dev';
 const form=document.querySelector('#domain-form');
@@ -20,13 +20,14 @@ for(const language of LANGUAGES){
 }
 const selectedLanguages=()=>LANGUAGES.filter(lang=>form.querySelector(`#language-${lang.language}`).checked);
 const limits=()=>Object.fromEntries(LABELS.map(key=>[key,Number(form.elements.namedItem(`${key}Limit`).value)]));
+const copyFormat=()=>document.querySelector('input[name="copy-format"]:checked').value;
 document.querySelector('#select-languages').addEventListener('click',()=>{
   const all=selectedLanguages().length===LANGUAGES.length;
   languageBox.querySelectorAll('input').forEach(input=>{input.checked=!all;});
   document.querySelector('#select-languages').textContent=all?'Tümünü seç':'Seçimi temizle';
 });
 function updatePreview(){
-  document.querySelector('#tsv').value=toTsv(rows,document.querySelector('#include-headers').checked);
+  document.querySelector('#tsv').value=toTsv(rows,document.querySelector('#include-headers').checked,copyFormat());
 }
 function renderRows(note){
   body.replaceChildren(); document.querySelector('#reviewed').checked=false;
@@ -57,6 +58,11 @@ form.addEventListener('input',()=>{
   if(rows.length){document.querySelector('#reviewed').checked=false;}
 });
 document.querySelector('#include-headers').addEventListener('change',updatePreview);
+document.querySelectorAll('input[name="copy-format"]').forEach(input=>input.addEventListener('change',()=>{
+  document.querySelector('#reviewed').checked=false;
+  status.textContent='';
+  updatePreview();
+}));
 document.querySelector('#manual').addEventListener('click',()=>{
   if(!selectedLanguages().length){status.textContent='En az bir hedef dil seç.';return;}
   currentController?.abort();resultVersion++;
@@ -82,11 +88,11 @@ form.addEventListener('submit',async event=>{
   finally{clearTimeout(timeout);busy=false;button.disabled=false;button.textContent='ERP çevirisini hazırla';}
 });
 document.querySelector('#copy').addEventListener('click',async()=>{
-  const errors=validateRows(rows,limits());
+  const errors=validateRows(rows,limits(),copyFormat());
   if(errors.length){status.textContent=errors.slice(0,3).join(' ');return;}
   if(!document.querySelector('#reviewed').checked){status.textContent='Kopyalamadan önce etiketleri ve dil kodlarını gözden geçirdiğini onayla.';document.querySelector('#reviewed').focus();return;}
   updatePreview();
-  try{await navigator.clipboard.writeText(document.querySelector('#tsv').value);status.textContent=`${rows.length} satır, 12 sütun olarak kopyalandı.`;}
+  try{await navigator.clipboard.writeText(document.querySelector('#tsv').value);status.textContent=`${rows.length} satır, ${copyFormat()==='langu-stext'?2:12} sütun olarak kopyalandı.`;}
   catch{document.querySelector('#tsv-details').open=true;const text=document.querySelector('#tsv');text.focus();text.select();status.textContent='Panoya erişilemedi. Seçili metni Ctrl/⌘ + C ile kopyala.';}
 });
 fetch(`${API}/health`).then(async response=>{const data=await response.json();serviceStatus.textContent=response.ok&&data.ready?'Çeviri servisi hazır. Kaynak sözlük sunucuda saklanır.':'Çeviri servisi henüz hazır değil. Elle düzenleme kullanılabilir.';}).catch(()=>{serviceStatus.textContent='Çeviri servisine ulaşılamıyor. Elle düzenleme kullanılabilir.';});
