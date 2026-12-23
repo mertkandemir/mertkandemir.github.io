@@ -51,11 +51,22 @@ function renderRows(note){
     const domainText=document.createElement('span');domainText.textContent=row.medium;domainText.dir='auto';domainTd.append(domainText);tr.append(domainTd);
     for(const key of LABELS){
       const td=document.createElement('td');
-      const input=document.createElement('textarea'); input.value=row[key]; input.rows=2; input.dir='auto'; input.lang=row.language; input.setAttribute('aria-label',`${row.name} ${key} label`);
+      td.className='editable-label-cell';
+      const display=document.createElement('button');display.type='button';display.className='cell-display';
+      display.dir='auto';display.lang=row.language;display.textContent=row[key]||'—';
+      display.setAttribute('aria-label',`${row.name} ${key} etiketini düzenle`);
+      display.title='Düzenlemek için tıkla';
+      const input=document.createElement('textarea'); input.value=row[key]; input.rows=2; input.dir='auto'; input.lang=row.language;
+      input.hidden=true;input.className='cell-editor';input.setAttribute('aria-label',`${row.name} ${key} label`);
       const count=document.createElement('span'); count.className='label-count';
-      const setCount=()=>{const size=characterCount(input.value);count.textContent=`${size} / ${limits()[key]}`;count.dataset.over=String(size>limits()[key]);};
-      input.addEventListener('input',()=>{row[key]=input.value;if(key==='medium')domainText.textContent=input.value;document.querySelector('#reviewed').checked=false;setCount();updatePreview();});
-      setCount();td.append(input,count);tr.append(td);
+      const setCount=()=>{const size=characterCount(input.value);count.textContent=`${size} / ${limits()[key]}`;count.dataset.over=String(size>limits()[key]);td.dataset.over=String(size>limits()[key]);};
+      const resize=()=>{input.style.height='auto';input.style.height=`${Math.max(72,input.scrollHeight+4)}px`;};
+      const finish=()=>{input.hidden=true;display.hidden=false;display.textContent=input.value||'—';};
+      display.addEventListener('click',()=>{display.hidden=true;input.hidden=false;resize();input.focus();input.setSelectionRange(input.value.length,input.value.length);});
+      input.addEventListener('input',()=>{row[key]=input.value;if(key==='medium')domainText.textContent=input.value;document.querySelector('#reviewed').checked=false;setCount();resize();updatePreview();});
+      input.addEventListener('blur',finish);
+      input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();input.blur();display.focus();}if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();input.blur();display.focus();}});
+      setCount();td.append(display,input,count);tr.append(td);
     }
     const td=document.createElement('td');td.className='row-warning';const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Kontrol notu';const note=document.createElement('p');note.textContent=row.note || 'Gözden geçir';details.append(summary,note);td.append(details);tr.append(td);body.append(tr);
   });
