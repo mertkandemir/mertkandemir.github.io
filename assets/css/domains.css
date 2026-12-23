@@ -260,3 +260,40 @@
 @media(max-width:75rem){
  #results:not([data-format="langu-stext"]) #label-table{min-width:86rem}
 }
+
+/* Spreadsheet read mode: show complete labels and edit in place. */
+#label-table .editable-label-cell{vertical-align:top}
+#label-table .cell-display{
+  display:block;width:100%;height:auto;min-height:2.25rem;padding:.35rem .45rem;
+  background:transparent;border:1px solid transparent;color:#ece6dc;
+  text-align:start;font:inherit;font-size:.86rem;line-height:1.45;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
+  cursor:text;
+}
+#label-table .cell-display:hover{border-color:#6e6252;background:#222830}
+#label-table .cell-display:focus-visible{outline:2px solid #dbb87d;outline-offset:-2px}
+#label-table .cell-editor{
+  display:block;width:100%;min-height:4.5rem;height:auto;max-width:100%;
+  padding:.5rem;border:1px solid #dbb87d;background:#10161c;
+  color:#fff;line-height:1.5;resize:vertical;overflow:hidden;box-sizing:border-box;
+}
+#label-table .cell-editor:focus{height:auto}
+#label-table .cell-display[hidden],#label-table .cell-editor[hidden]{display:none!important}
+#label-table .editable-label-cell[data-over="true"] .cell-display{border-color:#dc8a72;color:#ffd1c5}
+#label-table .editable-label-cell .label-count[data-over="true"]{display:block}
+#label-table .editable-label-cell .label-count{font-size:.72rem}
+#label-table .editable-label-cell:focus-within .label-count{display:block}
+#label-table td{vertical-align:top}
+#label-table .domain-translation-cell{white-space:normal;overflow-wrap:anywhere}
+#result-content .copy-dock{
+  position:sticky;bottom:0;z-index:6;
+  background:#171d22;border-block-start:1px solid #5a503f;
+  box-shadow:0 -12px 24px rgba(0,0,0,.27);
+  padding:.4rem 0;
+}
+.copy-dock .copy-format{margin-top:0}
+.copy-dock .copy-toolbar{padding-block:.25rem}
+@media(max-width:39rem){
+  #result-content .copy-dock{bottom:0}
+  .copy-dock .copy-format{gap:0 .5rem}
+}
