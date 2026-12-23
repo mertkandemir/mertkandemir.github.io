@@ -136,6 +136,7 @@ def home(lang):
   <div class="home-wrap home-navigation">
     <a class="home-brand" href="{t["path"]}"><span aria-hidden="true">MK</span>Mert Kandemir</a>
     <nav aria-label="{t["nav"]}">
+      <a href="/canias-domains/">Canias Domains</a>
       <a href="#atelier">{t["atelier_nav"]}</a>
       <a href="#hakkimda">{t["about"]}</a>
       <a href="#iletisim">{t["contact"]}</a>
@@ -303,6 +304,7 @@ SITEMAP = f'''<?xml version="1.0" encoding="UTF-8"?>
     <xhtml:link rel="alternate" hreflang="tr" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/></url>
   <url><loc>{SITE}/en/</loc><lastmod>{TODAY}</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/></url>
+  <url><loc>{SITE}/canias-domains/</loc><lastmod>{TODAY}</lastmod></url>
 </urlset>
 '''
 
@@ -314,8 +316,11 @@ def write(rel, text):
     print("wrote", rel)
 
 if __name__ == "__main__":
+    from build_domains import domains
     write("index.html", home("tr"))
     write("en/index.html", home("en"))
     write("tr/index.html", REDIRECT)
     write("404.html", notfound())
     write("sitemap.xml", SITEMAP)
+    write("canias-domains/index.html", domains())
+
