@@ -68,7 +68,7 @@ form.addEventListener('submit',async event=>{
   const languages=selectedLanguages();
   if(!languages.length){status.textContent='En az bir hedef dil seç.';return;}
   currentController=new AbortController();const version=++resultVersion;busy=true;button.disabled=true;button.textContent='Çeviri hazırlanıyor…';status.textContent='';
-  const timeout=setTimeout(()=>currentController.abort(),90000);
+  const timeout=setTimeout(()=>currentController.abort(),120000);
   try{
     const response=await fetch(`${API}/translate`,{method:'POST',headers:{'Content-Type':'application/json'},signal:currentController.signal,body:JSON.stringify({term:form.elements.term.value.trim(),sourceLanguage:form.elements.sourceLanguage.value,module:form.elements.module.value,context:form.elements.context.value.trim(),languages:languages.map(l=>l.language),limits:limits()})});
     const data=await response.json();

@@ -34,5 +34,20 @@ test('Worker exposes no corpus endpoint and denies foreign origins',async()=>{
  const blocked=await worker.fetch(new Request('https://api.test/translate',{method:'POST',headers:{Origin:'https://evil.test','Content-Type':'application/json'},body:JSON.stringify(request)}),{});
  assert.equal(blocked.status,403);
  assert.equal((await worker.fetch(new Request('https://api.test/corpus'),{})).status,404);
- const health=await worker.fetch(new Request('https://api.test/health'),{});assert.deepEqual(await health.json(),{ready:false});
+ const health=await worker.fetch(new Request('https://api.test/health'),{});assert.equal((await health.json()).ready,false);
+});
+
+test('Thirteen languages are generated in bounded groups with validated final rows',async()=>{
+ const calls=[];
+ const db={prepare(){return {bind(){return this;},async first(){return {count:1};},async run(){return {};},async all(){return {results:[]};}};}};
+ const ai={async run(model,payload){
+   const input=JSON.parse(payload.messages[1].content).request;
+   calls.push(input.languages);
+   return {choices:[{message:{content:JSON.stringify({note:'Öneri',rows:input.languages.map(language=>({language,short:'X',medium:'X',long:'X',header:'X',note:'Kontrol et'}))})}}]};
+ }};
+ const input={...request,languages:LANGUAGES.map(language=>language.language)};
+ const response=await worker.fetch(new Request('https://api.test/translate',{method:'POST',headers:{Origin:'https://mkandemir.com.tr','Content-Type':'application/json'},body:JSON.stringify(input)}),{DB:db,AI:ai});
+ assert.equal(response.status,200);
+ assert.deepEqual(calls.map(group=>group.length),[3,3,3,3,1]);
+ assert.deepEqual((await response.json()).rows.map(row=>row.language),input.languages);
 });
