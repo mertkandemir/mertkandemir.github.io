@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="/assets/css/site.css?v=9">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <link rel="stylesheet" href="/assets/css/home.css?v=7">
-<link rel="stylesheet" href="/assets/css/domains.css?v=7">
-<script type="module" src="/assets/js/domains.js?v=6"></script>
+<link rel="stylesheet" href="/assets/css/domains.css?v=8">
+<script type="module" src="/assets/js/domains.js?v=7"></script>
 </head>
 <body class="home-page domains-page">
 
@@ -78,13 +78,13 @@
         <div class="domain-table-wrap" tabindex="0" role="region" aria-labelledby="results-title">
           <table id="label-table"><caption class="sr-only">Düzenlenebilir Canias domain etiketleri</caption><thead><tr><th scope="col">Language</th><th scope="col">Dil Kodu</th><th scope="col">Domain</th><th scope="col">Short Label</th><th scope="col">Medium Label</th><th scope="col">Long Label</th><th scope="col">Header Label</th><th scope="col">Kontrol</th></tr></thead><tbody id="label-rows"></tbody></table>
         </div>
-        <fieldset class="copy-format"><legend>Kopyalama biçimi</legend>
+        <div class="copy-dock">\n        <fieldset class="copy-format"><legend>Kopyalama biçimi</legend>
           <label class="check-label" for="copy-full"><input type="radio" id="copy-full" name="copy-format" value="full" checked><span>Tüm alanlar · 12 sütun</span></label>
           <label class="check-label" for="copy-compact"><input type="radio" id="copy-compact" name="copy-format" value="langu-stext"><span>Langu / Stext · 2 sütun</span></label>
           <p class="field-hint">Langu = dil kodu, Stext = Medium Label. İki alanlı biçimde yalnızca bu değerler kopyalanır.</p>
         </fieldset>
         <div class="copy-toolbar"><label class="check-label"><input type="checkbox" id="reviewed">Etiketleri ve dil kodlarını gözden geçirdim</label><button type="button" class="primary-button" id="copy">Canias için kopyala</button></div>
-        <p class="field-hint">Dil kodları düzenlenebilir. İlk kullanımda boş bir Canias satırında sütun eşleşmesini kontrol et.</p>
+        </div>\n        <p class="field-hint">Dil kodları düzenlenebilir. İlk kullanımda boş bir Canias satırında sütun eşleşmesini kontrol et.</p>
         <details id="tsv-details"><summary>Kopyalanacak metni göster</summary><label for="tsv" class="sr-only">Sekmeyle ayrılmış Canias çıktısı</label><textarea id="tsv" readonly rows="7" spellcheck="false"></textarea></details>
       </div>
       <p id="domain-status" role="status" aria-live="polite"></p>
